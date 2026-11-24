@@ -282,8 +282,8 @@ module A :
       | Hovered : (bool, [<`attr]) window_attr
       | FocusOnShow : (bool, [<`hint|`attr|`update]) window_attr
       | MousePassthrough : (bool, [<`hint|`attr|`update]) window_attr
-      | PositionX : (int option, [`hint]) window_attr
-      | PositionY : (int option, [`hint]) window_attr
+      | PositionX : (int option, [<`hint]) window_attr
+      | PositionY : (int option, [<`hint]) window_attr
       | RedBits : (int option, [<`hint]) window_attr
       | GreenBits : (int option, [<`hint]) window_attr
       | BlueBits : (int option, [<`hint]) window_attr
