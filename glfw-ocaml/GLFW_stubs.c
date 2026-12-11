@@ -173,7 +173,7 @@ static void caml_callbackN_abort_exn(value closure, int nargs, value* args)
 enum value_type
 {
     Int,
-    Bool = Int,
+    Bool,
     IntOption,
     Position,
     AnglePlatformType,
@@ -254,6 +254,9 @@ static int glfw_of_ml_value(value ml_val, enum value_type value_type)
     case Int:
         return Int_val(ml_val);
 
+    case Bool:
+        return Bool_val(ml_val);
+
     case IntOption:
         return Is_none(ml_val) ? GLFW_DONT_CARE : Int_val(Some_val(ml_val));
 
@@ -328,6 +331,9 @@ static value ml_of_glfw_value(enum value_type value_type, int glfw_val)
     {
     case Int:
         return Val_int(glfw_val);
+
+    case Bool:
+        return Val_bool(glfw_val);
 
     case ClientApi:
         return Val_int(FIND_VALUE_OFFSET(ml_client_api, glfw_val));
