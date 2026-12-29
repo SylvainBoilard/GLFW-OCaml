@@ -17,10 +17,8 @@
   (:generator    generate_key_tables.exe)
   (:glfw_header  (include ../glfw_header.sexp)))
  (action
-  (progn
-   (run  pkg-config glfw3 --atleast-version 3.5 --max-version 4.0~)
-   (with-stdout-to  %{target}
-    (run  %{generator} %{glfw_header})))))
+  (with-stdout-to  %{target}
+   (run  %{generator} %{glfw_header}))))
 
 (executable
  (name       generate_key_tables)
