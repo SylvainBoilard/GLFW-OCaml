@@ -8,6 +8,14 @@ let rec find_header = function
      then header_location
      else find_header tl
 
+let get_paths_from var_name =
+  let separator = if Sys.win32 then ";" else ":" in
+  try
+    Sys.getenv var_name
+    |> Str.(split_delim (regexp_string separator))
+    |> List.map (function "" -> "." | path -> path)
+  with Not_found -> []
+
 let main c =
   begin match C.Pkg_config.get c with
   | None -> C.die "Could not query pkg-config."
@@ -22,7 +30,10 @@ let main c =
            if String.length cflag < 2 || Str.first_chars cflag 2 <> "-I"
            then acc
            else Str.string_after cflag 2 :: acc
-         ) glfw_config.cflags ["/usr/include"]
+         ) glfw_config.cflags []
+       @ get_paths_from "CPATH"
+       @ get_paths_from "C_INCLUDE_PATH"
+       @ ["/usr/include"]
      in
      C.Flags.write_sexp "glfw_header.sexp" [find_header include_paths];
      C.Flags.write_sexp "glfw_cflags.sexp" glfw_config.cflags;
